@@ -1,3 +1,22 @@
-<div class="container">
-  <h1>{{ title }}</h1>
+<div class="app-root-layout">
+  <app-toolbar [title]="'My Notes'"></app-toolbar>
+  <div class="app-content-area">
+    <app-sidebar
+      [notes]="notes"
+      [selectedNoteId]="selectedNoteId"
+      (noteSelected)="onNoteSelected($event as string)"
+      (createNote)="onCreateNote()"
+      (searchChange)="onSearchChange($event as string)">
+    </app-sidebar>
+    <app-note-panel
+      [note]="selectedNoteId ? selectedNote : null"
+      [editing]="editing"
+      (save)="onSaveNote($event)"
+      (delete)="onDeleteNote()"
+      (cancel)="editing ? onCancelEdit() : onEditNote()">
+    </app-note-panel>
+  </div>
+  <div *ngIf="loading" class="loading-overlay">
+    <div class="loader"></div>
+  </div>
 </div>

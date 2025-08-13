@@ -1,0 +1,37 @@
+<div class="note-panel" *ngIf="note; else emptyPanel">
+  <form *ngIf="editing" [formGroup]="noteForm" (ngSubmit)="onSave()">
+    <input
+      class="note-title-input"
+      formControlName="title"
+      placeholder="Title"
+      maxlength="120"
+      required
+    />
+    <textarea
+      class="note-content-input"
+      formControlName="content"
+      placeholder="Your note..."
+      rows="11"
+      required
+    ></textarea>
+    <div class="panel-actions">
+      <button type="submit" class="accent">Save</button>
+      <button type="button" (click)="onCancel()">Cancel</button>
+      <button type="button" class="delete-btn" (click)="onDelete()">Delete</button>
+    </div>
+  </form>
+  <div *ngIf="!editing">
+    <div class="view-note-title">{{ note.title || '(Untitled)' }}</div>
+    <div class="view-note-content">{{ note.content }}</div>
+    <div class="view-note-date">Last updated: {{note.updatedAt | date:'short'}}</div>
+    <div class="panel-actions-view">
+      <button class="accent" (click)="onCancel()">Edit</button>
+      <button class="delete-btn" (click)="onDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+<ng-template #emptyPanel>
+  <div class="note-panel-empty">
+    <span>Select or create a note to get started.</span>
+  </div>
+</ng-template>

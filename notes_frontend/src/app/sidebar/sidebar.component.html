@@ -1,0 +1,12 @@
+<div class="sidebar">
+  <div class="sidebar-header">
+    <button (click)="onCreate()" class="create-btn accent">+ New Note</button>
+    <input type="text" [(ngModel)]="search" (input)="onSearchChange()" placeholder="Search notes..." class="search-input">
+  </div>
+  <ul class="notes-list">
+    <li *ngFor="let note of notes" [class.selected]="note.id === selectedNoteId" (click)="onSelect(note.id)">
+      <div class="note-title">{{ note.title || 'Untitled' }}</div>
+      <div class="note-date">{{ note.updatedAt | date:'short' }}</div>
+    </li>
+  </ul>
+</div>
